@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Visual 2025 | Bodas · Fotografía · Filmación</title>
+    
+    <!-- Tipografías elegantes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* RESET Y ESTILOS BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #000000;
+            background-color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* VARIABLES CSS */
+        :root {
+            --color-black: #000000;
+            --color-white: #ffffff;
+            --color-dark-gray: #1a1a1a;
+            --color-medium-gray: #666666;
+            --color-light-gray: #f5f5f5;
+            --color-gray-bg: #2a2a2a;
+            --overlay-dark: rgba(0, 0, 0, 0.7);
+            --overlay-medium: rgba(0, 0, 0, 0.6);
+            --overlay-light: rgba(255, 255, 255, 0.85);
+            --transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        /* TIPOGRAFÍAS */
+        h1, h2, h3, h4, .logo, .section-title, .hero-title, .about-title, .welcome-title, 
+        .calendar-title, .photography-hero-title, .gallery-title, .contact-title {
+            font-family: 'Belleza', sans-serif;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+        }
+        
+        .counter {
+            font-family: 'Cinzel', serif;
+        }
+        
+        /* CABECERA / NAVEGACIÓN TRANSPARENTE */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 2rem 3rem;
+            transition: var(--transition);
+            background-color: transparent;
+        }
+        
+        .main-header.scrolled {
+            padding: 1.5rem 3rem;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            position: absolute;
+            left: 3rem;
+            font-size: 1.8rem;
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: 400;
+            letter-spacing: 3px;
+        }
+        
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+        
+        .nav-link {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--color-white);
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 5px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-white);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .nav-link.active {
+            font-weight: 600;
+        }
+        
+        .nav-link.active:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--color-white);
+            cursor: pointer;
+            position: absolute;
+            right: 3rem;
+        }
+        
+        /* SECCIÓN HERO / INICIO */
+        .hero {
+            height: 100vh;
+            min-height: 800px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #000;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background-color: #000;
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 2;
+            opacity: 0.8;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.7));
+            z-index: 3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 4;
+            text-align: center;
+            width: 90%;
+            max-width: 1200px;
+            padding: 2rem;
+        }
+        
+        .hero-title {
+            font-size: 5.5rem;
+            color: var(--color-white);
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.2s forwards 0.5s;
+            font-weight: 400;
+            letter-spacing: 4px;
+        }
+        
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: var(--color-white);
+            font-weight: 300;
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.2s forwards 0.8s;
+            font-style: italic;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            opacity: 0;
+            animation: fadeIn 1s forwards 2s;
+        }
+        
+        .scroll-indicator i {
+            font-size: 1.5rem;
+            color: var(--color-white);
+            animation: bounce 2s infinite;
+        }
+        
+        /* SECCIÓN DE BIENVENIDA CON VIDEO CUADRADO */
+        .welcome-section {
+            background-color: var(--color-gray-bg);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .welcome-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .welcome-title {
+            font-size: 3.5rem;
+            color: var(--color-white);
+            margin-bottom: 1.5rem;
+            letter-spacing: 3px;
+        }
+        
+        .welcome-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--color-white);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        .welcome-video-container {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+        
+        .welcome-video {
+            width: 100%;
+            max-width: 700px;
+            height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            background-color: #000;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+        
+        .welcome-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-controls-welcome {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .video-btn-welcome {
+            padding: 10px 25px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+            border-radius: 5px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .video-btn-welcome:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .welcome-description {
+            font-size: 1.1rem;
+            color: var(--color-white);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+        
+        /* SECCIONES DE PORTAFOLIO CON FONDO FIJO */
+        .portfolio-section {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 6rem 0;
+        }
+        
+        .portfolio-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .portfolio-bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+        
+        .portfolio-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-gray-bg);
+            z-index: 2;
+            opacity: 0.9;
+        }
+        
+        .portfolio-content {
+            position: relative;
+            z-index: 3;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        
+        .section-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.3s;
+            letter-spacing: 3px;
+        }
+        
+        .section-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.5s;
+            font-style: italic;
+        }
+        
+        .section-description {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-weight: 300;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.7s;
+            padding: 0 2rem;
+        }
+        
+        .section-counter {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.9s;
+        }
+        
+        .section-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            border: 2px solid;
+            background-color: transparent;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 1.1s;
+            text-transform: uppercase;
+        }
+        
+        /* SECCIÓN BODA */
+        #wedding .portfolio-bg-overlay {
+            background-color: rgba(42, 42, 42, 0.85);
+        }
+        
+        #wedding .section-title,
+        #wedding .section-subtitle,
+        #wedding .section-description,
+        #wedding .section-counter {
+            color: var(--color-white);
+        }
+        
+        #wedding .section-btn {
+            color: var(--color-white);
+            border-color: var(--color-white);
+        }
+        
+        #wedding .section-btn:hover {
+            background-color: var(--color-white);
+            color: var(--color-black);
+        }
+        
+        /* SECCIÓN FOTOGRAFÍA */
+        #photography .portfolio-bg-overlay {
+            background-color: rgba(245, 245, 245, 0.9);
+        }
+        
+        #photography .section-title,
+        #photography .section-subtitle,
+        #photography .section-description,
+        #photography .section-counter {
+            color: var(--color-black);
+        }
+        
+        #photography .section-btn {
+            color: var(--color-black);
+            border-color: var(--color-black);
+        }
+        
+        #photography .section-btn:hover {
+            background-color: var(--color-black);
+            color: var(--color-white);
+        }
+        
+        /* SECCIÓN FILMACIÓN */
+        #filmmaking .portfolio-bg-overlay {
+            background-color: rgba(42, 42, 42, 0.85);
+        }
+        
+        #filmmaking .section-title,
+        #filmmaking .section-subtitle,
+        #filmmaking .section-description,
+        #filmmaking .section-counter {
+            color: var(--color-white);
+        }
+        
+        #filmmaking .section-btn {
+            color: var(--color-white);
+            border-color: var(--color-white);
+        }
+        
+        #filmmaking .section-btn:hover {
+            background-color: var(--color-white);
+            color: var(--color-black);
+        }
+        
+        /* PÁGINAS DE GALERÍA */
+        .gallery-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-white);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .gallery-page.active {
+            display: block;
+        }
+        
+        .gallery-header {
+            padding: 2rem 2rem 1.5rem;
+            text-align: center;
+            background-color: var(--color-white);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .gallery-title {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+        
+        .gallery-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--color-medium-gray);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        /* BOTÓN VOLVER (REEMPLAZA LA X) */
+        .back-btn {
+            position: absolute;
+            top: 50%;
+            left: 2rem;
+            transform: translateY(-50%);
+            padding: 10px 25px;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 5px;
+        }
+        
+        .back-btn:hover {
+            background-color: var(--color-dark-gray);
+            transform: translateY(-50%) translateX(-5px);
+        }
+        
+        /* GALERÍA DE FOTOGRAFÍA - NUEVO DISEÑO IZQUIERDA/ABAJO DERECHA */
+        .photography-hero {
+            height: 40vh;
+            min-height: 300px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #000;
+            margin-bottom: 3rem;
+        }
+        
+        .photography-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #0a0a0a, #1a1a1a);
+            z-index: 1;
+        }
+        
+        .photography-hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            z-index: 2;
+        }
+        
+        .photography-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.9), rgba(20,20,20,0.7));
+            z-index: 3;
+        }
+        
+        .photography-hero-content {
+            position: relative;
+            z-index: 4;
+            text-align: center;
+            width: 90%;
+            max-width: 1000px;
+            padding: 2rem;
+        }
+        
+        .photography-hero-title {
+            font-size: 3.5rem;
+            color: var(--color-white);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+            font-weight: 400;
+        }
+        
+        .photography-hero-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.9);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        /* DISEÑO DE GALERÍA IZQUIERDA/ABAJO DERECHA */
+        .photo-gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+        
+        .photo-item {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            align-items: start;
+        }
+        
+        .photo-item.reverse {
+            grid-template-columns: 0.8fr 1.2fr;
+        }
+        
+        .photo-item.reverse .photo-image {
+            order: 2;
+        }
+        
+        .photo-item.reverse .photo-info {
+            order: 1;
+            text-align: right;
+        }
+        
+        .photo-image {
+            position: relative;
+            overflow: hidden;
+            height: 500px;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .photo-image:hover .photo-img {
+            transform: scale(1.03);
+        }
+        
+        .photo-info {
+            padding: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .photo-number {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+        
+        .photo-title {
+            font-family: 'Belleza', sans-serif;
+            font-size: 2.2rem;
+            color: #222;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+        
+        .photo-description {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .photo-technique {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: #888;
+            font-style: italic;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+        
+        /* GALERÍA DE BODAS - VIDEOS UNO ABAJO DEL OTRO */
+        .wedding-gallery-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+        
+        .wedding-video-item {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .wedding-video-container {
+            width: 100%;
+            height: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            background-color: #000;
+        }
+        
+        .wedding-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .wedding-video-info {
+            padding: 0 1rem;
+        }
+        
+        .wedding-video-title {
+            font-family: 'Belleza', sans-serif;
+            font-size: 2rem;
+            color: #222;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        
+        .wedding-video-description {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* GALERÍA DE FILMACIÓN - DISEÑO IZQUIERDA/DERECHA */
+        .filmmaking-gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+        
+        /* SECCIÓN CALENDARIO */
+        .calendar-section {
+            padding: 6rem 2rem;
+            background-color: var(--color-white);
+            text-align: center;
+        }
+        
+        .calendar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .calendar-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+        
+        .calendar-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--color-medium-gray);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            font-style: italic;
+        }
+        
+        .calendar-wrapper {
+            background-color: var(--color-light-gray);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-medium-gray);
+        }
+        
+        .calendar-month {
+            font-family: 'Belleza', sans-serif;
+            font-size: 2rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .calendar-nav {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .calendar-nav-btn {
+            background: none;
+            border: 2px solid var(--color-medium-gray);
+            color: var(--color-medium-gray);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+        
+        .calendar-nav-btn:hover {
+            background-color: var(--color-medium-gray);
+            color: var(--color-white);
+            transform: scale(1.1);
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .calendar-day-header {
+            text-align: center;
+            padding: 1rem 0;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--color-medium-gray);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-white);
+            border: 2px solid transparent;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .calendar-day:hover {
+            background-color: var(--color-light-gray);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calendar-day.empty {
+            background-color: transparent;
+            border: none;
+            cursor: default;
+        }
+        
+        .calendar-day.empty:hover {
+            background-color: transparent;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .calendar-day.booked {
+            background-color: #ffebee;
+            border-color: #f44336;
+            color: #d32f2f;
+        }
+        
+        .calendar-day.booked:hover {
+            background-color: #ffcdd2;
+        }
+        
+        .calendar-day.today {
+            background-color: #e3f2fd;
+            border-color: #2196f3;
+            color: #1976d2;
+        }
+        
+        .calendar-day.today:hover {
+            background-color: #bbdefb;
+        }
+        
+        .calendar-day-number {
+            font-weight: 600;
+        }
+        
+        .calendar-day-status {
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+        }
+        
+        .calendar-legend {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-medium-gray);
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid transparent;
+        }
+        
+        .legend-color.booked {
+            background-color: #ffebee;
+            border-color: #f44336;
+        }
+        
+        .legend-color.available {
+            background-color: var(--color-white);
+            border-color: var(--color-medium-gray);
+        }
+        
+        .legend-color.today {
+            background-color: #e3f2fd;
+            border-color: #2196f3;
+        }
+        
+        .legend-text {
+            font-size: 0.9rem;
+            color: var(--color-medium-gray);
+        }
+        
+        /* SECCIÓN NOSOTROS */
+        #about {
+            padding: 6rem 2rem;
+            background-color: var(--color-gray-bg);
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .about-title {
+            font-size: 3.5rem;
+            color: var(--color-white);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+        
+        .about-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--color-white);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--color-white);
+            line-height: 1.8;
+            font-weight: 300;
+            text-align: left;
+            opacity: 0.9;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-highlight {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--color-white);
+            margin: 2rem 0;
+            padding-left: 2rem;
+            border-left: 3px solid var(--color-white);
+            text-align: left;
+            opacity: 0.9;
+        }
+        
+        .about-image {
+            width: 100%;
+            height: 500px;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+        
+        .about-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            border: 2px solid var(--color-white);
+            background-color: transparent;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+            cursor: pointer;
+            text-transform: uppercase;
+            color: var(--color-white);
+        }
+        
+        .about-btn:hover {
+            background-color: var(--color-white);
+            color: var(--color-black);
+        }
+        
+        /* SECCIÓN CONTACTO */
+        .contact-section {
+            background-color: var(--color-white);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .contact-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+        
+        .contact-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--color-medium-gray);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            font-style: italic;
+        }
+        
+        .contact-info {
+            margin-bottom: 3rem;
+        }
+        
+        .contact-name {
+            font-family: 'Belleza', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-email {
+            font-size: 1.1rem;
+            color: var(--color-medium-gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .contact-email:hover {
+            color: var(--color-black);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border: 1px solid var(--color-black);
+            border-radius: 50%;
+            color: var(--color-black);
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background-color: var(--color-black);
+            color: var(--color-white);
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            color: var(--color-medium-gray);
+            padding-top: 3rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        /* ANIMACIONES */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        /* RESPONSIVE DESIGN */
+        @media screen and (max-width: 1200px) {
+            .section-title, .hero-title, .about-title, .welcome-title, .calendar-title, .photography-hero-title {
+                font-size: 4rem;
+            }
+            
+            .hero-title {
+                font-size: 4.5rem;
+            }
+            
+            .photo-item {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .photo-item.reverse {
+                grid-template-columns: 1fr;
+            }
+            
+            .photo-item.reverse .photo-image,
+            .photo-item.reverse .photo-info {
+                order: initial;
+                text-align: left;
+            }
+            
+            .photo-image {
+                height: 400px;
+            }
+        }
+        
+        @media screen and (max-width: 992px) {
+            .section-title, .hero-title, .about-title, .welcome-title, .calendar-title, .photography-hero-title {
+                font-size: 3.2rem;
+            }
+            
+            .section-subtitle, .hero-subtitle, .about-subtitle, .welcome-subtitle, .calendar-subtitle {
+                font-size: 1.8rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .about-image {
+                height: 400px;
+                order: -1;
+            }
+            
+            .about-text, .about-highlight {
+                text-align: center;
+            }
+            
+            .about-highlight {
+                padding-left: 0;
+                border-left: none;
+                border-top: 3px solid var(--color-white);
+                border-bottom: 3px solid var(--color-white);
+                padding: 1rem 0;
+            }
+            
+            .welcome-video {
+                height: 350px;
+            }
+            
+            .calendar-grid {
+                gap: 8px;
+            }
+            
+            .photo-title {
+                font-size: 1.8rem;
+            }
+            
+            .wedding-video-container {
+                height: 400px;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            /* MENÚ MÓVIL */
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .main-nav ul {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background-color: rgba(0, 0, 0, 0.95);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2.5rem;
+                transition: var(--transition);
+                z-index: 1001;
+            }
+            
+            .main-nav ul.active {
+                right: 0;
+            }
+            
+            .main-nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .nav-link {
+                font-size: 1.3rem;
+                display: block;
+                padding: 15px 0;
+            }
+            
+            .logo {
+                position: static;
+                margin-bottom: 2rem;
+            }
+            
+            .header-container {
+                justify-content: space-between;
+            }
+            
+            .back-btn {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                margin: 1rem auto;
+                width: 200px;
+            }
+            
+            /* TIPOGRAFÍA MÓVIL */
+            .section-title, .hero-title, .about-title, .welcome-title, .calendar-title, .photography-hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-subtitle, .hero-subtitle, .about-subtitle, .welcome-subtitle, .calendar-subtitle {
+                font-size: 1.6rem;
+            }
+            
+            .section-description, .hero-subtitle, .welcome-description {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+            
+            .section-counter {
+                font-size: 2rem;
+            }
+            
+            .gallery-title {
+                font-size: 2.5rem;
+                margin-top: 2rem;
+            }
+            
+            .gallery-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .contact-title {
+                font-size: 2.5rem;
+            }
+            
+            .calendar-month {
+                font-size: 1.5rem;
+            }
+            
+            .photography-hero {
+                height: 30vh;
+                min-height: 250px;
+            }
+            
+            .photography-hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .photography-hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            /* HEADER MÓVIL */
+            .main-header {
+                padding: 1.5rem;
+            }
+            
+            .main-header.scrolled {
+                padding: 1.2rem 1.5rem;
+                background-color: rgba(0, 0, 0, 0.9);
+            }
+            
+            /* WELCOME VIDEO MÓVIL */
+            .welcome-video {
+                height: 300px;
+            }
+            
+            .video-btn-welcome {
+                padding: 8px 20px;
+                font-size: 0.9rem;
+            }
+            
+            /* CALENDARIO MÓVIL */
+            .calendar-grid {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 5px;
+            }
+            
+            .calendar-day-header {
+                padding: 0.5rem 0;
+                font-size: 0.8rem;
+            }
+            
+            .calendar-day {
+                font-size: 1rem;
+            }
+            
+            .calendar-day-status {
+                font-size: 0.6rem;
+                bottom: 3px;
+            }
+            
+            .calendar-legend {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+            
+            /* GALERÍAS MÓVIL */
+            .photo-gallery-container,
+            .wedding-gallery-container,
+            .filmmaking-gallery-container {
+                padding: 0 1rem 3rem;
+            }
+            
+            .photo-image {
+                height: 300px;
+            }
+            
+            .wedding-video-container {
+                height: 300px;
+            }
+            
+            .wedding-video-title {
+                font-size: 1.6rem;
+            }
+        }
+        
+        @media screen and (max-width: 576px) {
+            .section-title, .hero-title, .about-title, .welcome-title, .calendar-title, .photography-hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .section-subtitle, .hero-subtitle, .about-subtitle, .welcome-subtitle, .calendar-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .section-counter {
+                font-size: 1.8rem;
+            }
+            
+            .section-btn, .about-btn {
+                padding: 10px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .portfolio-section {
+                padding: 4rem 0;
+            }
+            
+            .contact-section, #about, .welcome-section, .calendar-section {
+                padding: 5rem 1.5rem;
+            }
+            
+            .about-image {
+                height: 300px;
+            }
+            
+            .main-nav ul {
+                gap: 2rem;
+            }
+            
+            .welcome-video {
+                height: 250px;
+            }
+            
+            .calendar-wrapper {
+                padding: 1.5rem;
+            }
+            
+            .calendar-day {
+                font-size: 0.9rem;
+            }
+            
+            .photography-hero-title {
+                font-size: 2rem;
+            }
+            
+            .photography-hero-subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .photo-title {
+                font-size: 1.5rem;
+            }
+            
+            .photo-image {
+                height: 250px;
+            }
+            
+            .wedding-video-container {
+                height: 250px;
+            }
+            
+            .wedding-video-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- CABECERA / NAVEGACIÓN TRANSPARENTE -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#home" class="logo">VISUAL 2025</a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="main-nav">
+                <ul id="mainNav">
+                    <li><a href="#wedding" class="nav-link">BODA</a></li>
+                    <li><a href="#photography" class="nav-link">FOTOGRAFÍA</a></li>
+                    <li><a href="#filmmaking" class="nav-link">FILMACIÓN</a></li>
+                    <li><a href="#calendar" class="nav-link">CALENDARIO</a></li>
+                    <li><a href="#about" class="nav-link">NOSOTROS</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- SECCIÓN HERO / INICIO -->
+    <section class="hero" id="home">
+        <div class="hero-background"></div>
+        <!-- VIDEO DE FONDO FIJO -->
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline>
+            <source src="vIDEO DRON.mp4" type="video/mp4">
+            <!-- Video alternativo por si el primero no carga -->
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-ink-in-water-1195-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">VISUAL STUDIO 2025</h1>
+            <p class="hero-subtitle">Narrativa Visual · Elegancia Moderna</p>
+        </div>
+        
+        <div class="scroll-indicator">
+            <a href="#welcome"><i class="fas fa-chevron-down"></i></a>
+        </div>
+    </section>
+    
+    <!-- SECCIÓN DE BIENVENIDA CON VIDEO CUADRADO -->
+    <section class="welcome-section" id="welcome">
+        <div class="welcome-container">
+            <h2 class="welcome-title">Bienvenido a Nuestro Mundo Visual</h2>
+            <p class="welcome-subtitle">Descubre nuestra pasión por capturar momentos únicos</p>
+            
+            <div class="welcome-video-container">
+                <div class="welcome-video">
+                    <video id="welcomeVideo" controls poster="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80">
+                        <!-- Video de bienvenida con sonido -->
+                        <source src="VIDEO 1.mp4" type="video/mp4">
+                        Tu navegador no soporta el elemento de video.
+                    </video>
+                </div>
+                
+                <div class="video-controls-welcome">
+                    <button class="video-btn-welcome" id="playWelcomeVideo">
+                        <i class="fas fa-play"></i> Reproducir
+                    </button>
+                    <button class="video-btn-welcome" id="pauseWelcomeVideo">
+                        <i class="fas fa-pause"></i> Pausar
+                    </button>
+                    <button class="video-btn-welcome" id="replayWelcomeVideo">
+                        <i class="fas fa-redo"></i> Repetir
+                    </button>
+                </div>
+            </div>
+            
+            <p class="welcome-description">
+                En este breve video, te mostramos nuestro enfoque creativo y la dedicación que ponemos en cada proyecto. 
+                Desde la planificación hasta la ejecución, cada detalle cuenta para crear experiencias visuales memorables.
+            </p>
+        </div>
+    </section>
+    
+    <!-- SECCIÓN BODA -->
+    <section id="wedding" class="portfolio-section">
+        <div class="portfolio-bg">
+            <video class="portfolio-bg-video" autoplay muted loop playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-in-the-park-39884-large.mp4" type="video/mp4">
+            </video>
+            <div class="portfolio-bg-overlay"></div>
+        </div>
+        
+        <div class="portfolio-content">
+            <h2 class="section-title">BODAS</h2>
+            <p class="section-subtitle">Historias de amor eternas</p>
+            <p class="section-description">Capturamos la esencia única de cada celebración matrimonial. Nuestro enfoque documental preserva la autenticidad de los momentos más significativos, desde los preparativos hasta el último baile.</p>
+            <div class="section-counter counter">+75 Bodas filmadas</div>
+            <button class="section-btn" id="weddingGalleryBtn">Ver galería completa</button>
+        </div>
+    </section>
+    
+    <!-- SECCIÓN FOTOGRAFÍA -->
+    <section id="photography" class="portfolio-section">
+        <div class="portfolio-bg">
+            <video class="portfolio-bg-video" autoplay muted loop playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-looking-through-a-photo-album-39826-large.mp4" type="video/mp4">
+            </video>
+            <div class="portfolio-bg-overlay"></div>
+        </div>
+        
+        <div class="portfolio-content">
+            <h2 class="section-title">FOTOGRAFÍA</h2>
+            <p class="section-subtitle">Arte visual contemporáneo</p>
+            <p class="section-description">Exploramos la intersección entre la luz, la composición y la emoción humana. Nuestro trabajo fotográfico abarca desde retratos editoriales de alta gama hasta sesiones conceptuales.</p>
+            <div class="section-counter counter">+350 Sesiones</div>
+            <button class="section-btn" id="photographyGalleryBtn">Explorar portfolio</button>
+        </div>
+    </section>
+    
+    <!-- SECCIÓN FILMACIÓN -->
+    <section id="filmmaking" class="portfolio-section">
+        <div class="portfolio-bg">
+            <video class="portfolio-bg-video" autoplay muted loop playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-young-man-filming-with-a-drone-39745-large.mp4" type="video/mp4">
+            </video>
+            <div class="portfolio-bg-overlay"></div>
+        </div>
+        
+        <div class="portfolio-content">
+            <h2 class="section-title">FILMACIÓN</h2>
+            <p class="section-subtitle">Narrativa cinematográfica avanzada</p>
+            <p class="section-description">Creamos producciones audiovisuales que fusionan técnica avanzada con sensibilidad artística. Desde campañas comerciales hasta cortometrajes narrativos.</p>
+            <div class="section-counter counter">+120 Producciones</div>
+            <button class="section-btn" id="filmmakingGalleryBtn">Ver showreel 2025</button>
+        </div>
+    </section>
+    
+    <!-- SECCIÓN CALENDARIO -->
+    <section id="calendar" class="calendar-section">
+        <div class="calendar-container">
+            <h2 class="calendar-title">Calendario de Disponibilidad</h2>
+            <p class="calendar-subtitle">Consulta nuestros días disponibles y reservados</p>
+            
+            <div class="calendar-wrapper">
+                <div class="calendar-header">
+                    <h3 class="calendar-month" id="calendarMonth">Marzo 2025</h3>
+                    <div class="calendar-nav">
+                        <button class="calendar-nav-btn" id="prevMonth">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="calendar-nav-btn" id="nextMonth">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Los días se generarán con JavaScript -->
+                </div>
+                
+                <div class="calendar-legend">
+                    <div class="legend-item">
+                        <div class="legend-color available"></div>
+                        <span class="legend-text">Disponible</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color booked"></div>
+                        <span class="legend-text">Reservado</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color today"></div>
+                        <span class="legend-text">Hoy</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SECCIÓN NOSOTROS -->
+    <section id="about">
+        <div class="about-container">
+            <h2 class="about-title">NOSOTROS</h2>
+            <p class="about-subtitle">La visión detrás de cada proyecto</p>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Equipo Visual Studio 2025">
+                </div>
+                
+                <div class="about-text">
+                    <p>Desde 2015, Visual Studio ha evolucionado para convertirse en un referente de excelencia visual en la industria creativa. Nuestra filosofía se basa en la creencia de que cada proyecto merece una narrativa visual única.</p>
+                    
+                    <p>Con sede en Nueva York pero con proyectos en más de 20 países, nuestro equipo multicultural fusiona perspectivas diversas para crear trabajos que trascienden fronteras y culturas.</p>
+                    
+                    <div class="about-highlight">
+                        "No capturamos imágenes, creamos experiencias visuales que perduran en la memoria colectiva."
+                    </div>
+                    
+                    <p>Nuestro proceso colaborativo involucra a cada cliente como copartícipe creativo, asegurando que la visión final sea fiel a su esencia mientras supera sus expectativas.</p>
+                </div>
+            </div>
+            
+            <button class="about-btn" id="aboutGalleryBtn">Conoce nuestro proceso</button>
+        </div>
+    </section>
+    
+    <!-- SECCIÓN CONTACTO -->
+    <footer class="contact-section">
+        <div class="contact-container">
+            <h2 class="contact-title">CONTACTO 2025</h2>
+            <p class="contact-subtitle">Hablemos sobre tu próximo proyecto visionario</p>
+            
+            <div class="contact-info">
+                <p class="contact-name">VISUAL STUDIO</p>
+                <a href="mailto:info@visualstudio2025.com" class="contact-email">info@visualstudio2025.com</a>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-vimeo-v"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+            
+            <p class="copyright">&copy; 2015 - 2025 VISUAL STUDIO. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <!-- GALERÍA DE BODAS - VIDEOS UNO ABAJO DEL OTRO -->
+    <div class="gallery-page" id="weddingGallery">
+        <div class="gallery-header">
+            <button class="back-btn" id="backWeddingGallery">
+                <i class="fas fa-arrow-left"></i> Volver
+            </button>
+            <h2 class="gallery-title">Galería de Bodas</h2>
+            <p class="gallery-subtitle">Celebraciones únicas, emociones eternas</p>
+        </div>
+        
+        <div class="wedding-gallery-container">
+            <!-- Video 1 -->
+            <div class="wedding-video-item">
+                <div class="wedding-video-container">
+                    <video class="wedding-video" controls>
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-in-the-park-39884-large.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="wedding-video-info">
+                    <h3 class="wedding-video-title">Boda en el Parque Central</h3>
+                    <p class="wedding-video-description">Celebración íntima en Nueva York. Capturamos cada momento especial de esta ceremonia al aire libre con un enfoque documental y cinematográfico.</p>
+                </div>
+            </div>
+            
+            <!-- Video 2 -->
+            <div class="wedding-video-item">
+                <div class="wedding-video-container">
+                    <video class="wedding-video" controls>
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-bride-and-groom-dancing-at-a-wedding-39880-large.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="wedding-video-info">
+                    <h3 class="wedding-video-title">Primer Baile</h3>
+                    <p class="wedding-video-description">Momento mágico del primer baile como esposos. Iluminación cálida y movimiento suave para capturar la emoción del momento.</p>
+                </div>
+            </div>
+            
+            <!-- Video 3 -->
+            <div class="wedding-video-item">
+                <div class="wedding-video-container">
+                    <video class="wedding-video" controls>
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-wedding-couple-posing-for-photos-39883-large.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="wedding-video-info">
+                    <h3 class="wedding-video-title">Sesión de Fotos</h3>
+                    <p class="wedding-video-description">Sesión creativa con los recién casados. Enfoque artístico para crear recuerdos visuales que durarán toda la vida.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- GALERÍA DE FOTOGRAFÍA - NUEVO DISEÑO -->
+    <div class="gallery-page" id="photographyGallery">
+        <div class="gallery-header">
+            <button class="back-btn" id="backPhotographyGallery">
+                <i class="fas fa-arrow-left"></i> Volver
+            </button>
+            <h2 class="gallery-title">Galería de Fotografía</h2>
+            <p class="gallery-subtitle">Arte visual contemporáneo</p>
+        </div>
+        
+        <!-- HERO DE LA GALERÍA -->
+        <section class="photography-hero">
+            <div class="photography-hero-bg"></div>
+            <video class="photography-hero-video" autoplay muted loop playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-film-reel-4583-large.mp4" type="video/mp4">
+            </video>
+            <div class="photography-hero-overlay"></div>
+            
+            <div class="photography-hero-content">
+                <h1 class="photography-hero-title">COLECCIÓN 2025</h1>
+                <p class="photography-hero-subtitle">Exploración visual de la identidad humana a través del retrato contemporáneo.</p>
+            </div>
+        </section>
+        
+        <!-- GALERÍA DE FOTOS - DISEÑO IZQUIERDA/DERECHA -->
+        <div class="photo-gallery-container">
+            <!-- Foto 1 -->
+            <div class="photo-item">
+                <div class="photo-image">
+                    <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Retrato artístico" class="photo-img">
+                </div>
+                <div class="photo-info">
+                    <div class="photo-number">01</div>
+                    <h3 class="photo-title">Espejos del Alma</h3>
+                    <p class="photo-description">Retrato conceptual que explora la dualidad del ser. Esta imagen forma parte de la serie "Identidades Fragmentadas" donde investigamos las múltiples capas que componen la personalidad humana.</p>
+                    <p class="photo-technique">Técnica: Iluminación Rembrandt | Cámara: Sony A7III | Lente: 85mm f/1.8</p>
+                </div>
+            </div>
+            
+            <!-- Foto 2 -->
+            <div class="photo-item reverse">
+                <div class="photo-image">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Retrato masculino" class="photo-img">
+                </div>
+                <div class="photo-info">
+                    <div class="photo-number">02</div>
+                    <h3 class="photo-title">Mirada Profunda</h3>
+                    <p class="photo-description">Retrato editorial que captura la intensidad de la mirada masculina. Trabajo con luz natural para crear una atmósfera íntima y contemplativa que revela la esencia del sujeto.</p>
+                    <p class="photo-technique">Técnica: Luz Natural Difusa | Cámara: Canon R5 | Lente: 50mm f/1.2</p>
+                </div>
+            </div>
+            
+            <!-- Foto 3 -->
+            <div class="photo-item">
+                <div class="photo-image">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Retrato femenino" class="photo-img">
+                </div>
+                <div class="photo-info">
+                    <div class="photo-number">03</div>
+                    <h3 class="photo-title">Susurros de Luz</h3>
+                    <p class="photo-description">Retrato femenino con enfoque en el juego de luces y sombras. Esta imagen pertenece a la serie "Luminiscencias" donde exploramos la relación entre la luz y la expresión emocional.</p>
+                    <p class="photo-technique">Técnica: Alto Contraste | Cámara: Nikon Z7 | Lente: 105mm f/1.4</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- GALERÍA DE FILMACIÓN - NUEVO DISEÑO -->
+    <div class="gallery-page" id="filmmakingGallery">
+        <div class="gallery-header">
+            <button class="back-btn" id="backFilmmakingGallery">
+                <i class="fas fa-arrow-left"></i> Volver
+            </button>
+            <h2 class="gallery-title">Showreel Cinematográfico</h2>
+            <p class="gallery-subtitle">Narrativa visual en movimiento - 2025</p>
+        </div>
+        
+        <!-- HERO DE LA GALERÍA -->
+        <section class="photography-hero">
+            <div class="photography-hero-bg"></div>
+            <video class="photography-hero-video" autoplay muted loop playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-film-reel-4583-large.mp4" type="video/mp4">
+            </video>
+            <div class="photography-hero-overlay"></div>
+            
+            <div class="photography-hero-content">
+                <h1 class="photography-hero-title">CINEMATOGRAFÍA</h1>
+                <p class="photography-hero-subtitle">Narrativas visuales que fusionan técnica avanzada con sensibilidad artística.</p>
+            </div>
+        </section>
+        
+        <!-- GALERÍA DE FILMACIÓN - DISEÑO IZQUIERDA/DERECHA -->
+        <div class="photo-gallery-container">
+            <!-- Proyecto 1 -->
+            <div class="photo-item">
+                <div class="photo-image">
+                    <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Filmación comercial" class="photo-img">
+                </div>
+                <div class="photo-info">
+                    <div class="photo-number">01</div>
+                    <h3 class="photo-title">Campaña "Esencias"</h3>
+                    <p class="photo-description">Producción comercial para línea de perfumes de lujo. Enfoque cinematográfico con movimientos de cámara suaves y paleta de color elegante para transmitir sofisticación y exclusividad.</p>
+                    <p class="photo-technique">Equipo: Sony Venice | Estabilizador: Movi Pro | Iluminación: ARRI SkyPanel</p>
+                </div>
+            </div>
+            
+            <!-- Proyecto 2 -->
+            <div class="photo-item reverse">
+                <div class="photo-image">
+                    <img src="https://images.unsplash.com/photo-1489599809516-9827b6d1cf13?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Cortometraje" class="photo-img">
+                </div>
+                <div class="photo-info">
+                    <div class="photo-number">02</div>
+                    <h3 class="photo-title">"Silencios Hablados"</h3>
+                    <p class="photo-description">Cortometraje narrativo que explora la comunicación no verbal en relaciones familiares. Fotografía íntima con planos detalle y ritmo pausado para generar tensión emocional.</p>
+                    <p class="photo-technique">Formato: 4K RAW | Relación: 2.39:1 | Cámara: RED Komodo</p>
+                </div>
+            </div>
+            
+            <!-- Proyecto 3 -->
+            <div class="photo-item">
+                <div class="photo-image">
+                    <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Filmación en estudio" class="photo-img">
+                </div>
+                <div class="photo-info">
+                    <div class="photo-number">03</div>
+                    <h3 class="photo-title">Documental "Raíces"</h3>
+                    <p class="photo-description">Filmación documental sobre tradiciones culturales en comunidades rurales. Enfoque observacional con cámara en mano para crear sensación de inmersión y autenticidad.</p>
+                    <p class="photo-technique">Enfoque: Documental Observacional | Sonido: Grabación Binaural | Locación: Exteriores Naturales</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // JavaScript para funcionalidades interactivas
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Variables globales
+            const header = document.querySelector('.main-header');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.portfolio-section, .hero, #about, .welcome-section, .calendar-section');
+            
+            // Control de video de fondo en inicio
+            const heroVideo = document.getElementById('heroVideo');
+            
+            // Control de video de bienvenida
+            const welcomeVideo = document.getElementById('welcomeVideo');
+            const playWelcomeVideoBtn = document.getElementById('playWelcomeVideo');
+            const pauseWelcomeVideoBtn = document.getElementById('pauseWelcomeVideo');
+            const replayWelcomeVideoBtn = document.getElementById('replayWelcomeVideo');
+            
+            // Videos disponibles para el fondo del inicio
+            const videoSources = [
+                'VIDEO 1.mp4', // Video local
+                'https://assets.mixkit.co/videos/preview/mixkit-ink-in-water-1195-large.mp4',
+                'https://assets.mixkit.co/videos/preview/mixkit-white-flowers-on-a-tree-branch-917-large.mp4'
+            ];
+            
+            let currentVideoIndex = 0;
+            
+            // Galerías
+            const weddingGalleryBtn = document.getElementById('weddingGalleryBtn');
+            const photographyGalleryBtn = document.getElementById('photographyGalleryBtn');
+            const filmmakingGalleryBtn = document.getElementById('filmmakingGalleryBtn');
+            const aboutGalleryBtn = document.getElementById('aboutGalleryBtn');
+            
+            const weddingGallery = document.getElementById('weddingGallery');
+            const photographyGallery = document.getElementById('photographyGallery');
+            const filmmakingGallery = document.getElementById('filmmakingGallery');
+            
+            const backWeddingGallery = document.getElementById('backWeddingGallery');
+            const backPhotographyGallery = document.getElementById('backPhotographyGallery');
+            const backFilmmakingGallery = document.getElementById('backFilmmakingGallery');
+            
+            // CALENDARIO
+            let currentDate = new Date();
+            let currentMonth = currentDate.getMonth();
+            let currentYear = currentDate.getFullYear();
+            
+            // Días ocupados (simulados)
+            const bookedDays = {
+                '2025-3-15': true,
+                '2025-3-16': true,
+                '2025-3-20': true,
+                '2025-3-21': true,
+                '2025-3-22': true,
+                '2025-3-25': true,
+                '2025-3-28': true,
+                '2025-3-29': true,
+                '2025-4-5': true,
+                '2025-4-12': true,
+                '2025-4-19': true,
+                '2025-4-26': true,
+                '2025-5-3': true,
+                '2025-5-10': true,
+                '2025-5-17': true,
+                '2025-5-24': true,
+                '2025-5-31': true
+            };
+            
+            // Elementos del calendario
+            const calendarMonth = document.getElementById('calendarMonth');
+            const calendarGrid = document.getElementById('calendarGrid');
+            const prevMonthBtn = document.getElementById('prevMonth');
+            const nextMonthBtn = document.getElementById('nextMonth');
+            
+            // Nombres de meses y días
+            const monthNames = [
+                "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+            ];
+            
+            const dayNames = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+            
+            // FUNCIÓN PARA RENDERIZAR CALENDARIO
+            function renderCalendar() {
+                // Limpiar grid
+                calendarGrid.innerHTML = '';
+                
+                // Establecer fecha del primer día del mes
+                const firstDay = new Date(currentYear, currentMonth, 1);
+                const lastDay = new Date(currentYear, currentMonth + 1, 0);
+                const daysInMonth = lastDay.getDate();
+                const startingDay = firstDay.getDay();
+                
+                // Actualizar título del mes
+                calendarMonth.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+                
+                // Crear encabezados de días
+                dayNames.forEach(day => {
+                    const dayHeader = document.createElement('div');
+                    dayHeader.className = 'calendar-day-header';
+                    dayHeader.textContent = day;
+                    calendarGrid.appendChild(dayHeader);
+                });
+                
+                // Días vacíos al inicio
+                for (let i = 0; i < startingDay; i++) {
+                    const emptyDay = document.createElement('div');
+                    emptyDay.className = 'calendar-day empty';
+                    calendarGrid.appendChild(emptyDay);
+                }
+                
+                // Días del mes
+                const today = new Date();
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dayElement = document.createElement('div');
+                    dayElement.className = 'calendar-day';
+                    
+                    // Verificar si es hoy
+                    const isToday = day === today.getDate() && 
+                                    currentMonth === today.getMonth() && 
+                                    currentYear === today.getFullYear();
+                    
+                    // Verificar si está ocupado
+                    const dateKey = `${currentYear}-${currentMonth + 1}-${day}`;
+                    const isBooked = bookedDays[dateKey];
+                    
+                    if (isToday) {
+                        dayElement.classList.add('today');
+                    } else if (isBooked) {
+                        dayElement.classList.add('booked');
+                    }
+                    
+                    const dayNumber = document.createElement('div');
+                    dayNumber.className = 'calendar-day-number';
+                    dayNumber.textContent = day;
+                    dayElement.appendChild(dayNumber);
+                    
+                    const dayStatus = document.createElement('div');
+                    dayStatus.className = 'calendar-day-status';
+                    dayStatus.textContent = isBooked ? 'Reservado' : (isToday ? 'Hoy' : 'Disponible');
+                    dayElement.appendChild(dayStatus);
+                    
+                    calendarGrid.appendChild(dayElement);
+                }
+            }
+            
+            // Cambiar header al hacer scroll
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                
+                // Actualizar enlace activo según sección visible
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (scrollY >= (sectionTop - 300)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Menú móvil toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                const icon = this.querySelector('i');
+                if (mainNav.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Cerrar menú al hacer clic en enlace
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                    mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+                });
+            });
+            
+            // Navegación suave
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    // Solo para enlaces que no sean galerías
+                    if (!this.classList.contains('gallery-link')) {
+                        e.preventDefault();
+                        
+                        const targetId = this.getAttribute('href');
+                        if (targetId === '#') return;
+                        
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // CONTROL DE VIDEO DE BIENVENIDA
+            
+            // Reproducir video de bienvenida
+            playWelcomeVideoBtn.addEventListener('click', function() {
+                welcomeVideo.play();
+            });
+            
+            // Pausar video de bienvenida
+            pauseWelcomeVideoBtn.addEventListener('click', function() {
+                welcomeVideo.pause();
+            });
+            
+            // Repetir video de bienvenida
+            replayWelcomeVideoBtn.addEventListener('click', function() {
+                welcomeVideo.currentTime = 0;
+                welcomeVideo.play();
+            });
+            
+            // GALERÍAS
+            
+            // Abrir galería de bodas
+            weddingGalleryBtn.addEventListener('click', function() {
+                weddingGallery.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Abrir galería de fotografía
+            photographyGalleryBtn.addEventListener('click', function() {
+                photographyGallery.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Abrir galería de filmación
+            filmmakingGalleryBtn.addEventListener('click', function() {
+                filmmakingGallery.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Botón de "Nosotros" - abre galería de filmación por defecto
+            aboutGalleryBtn.addEventListener('click', function() {
+                filmmakingGallery.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Cerrar galerías con botón Volver
+            backWeddingGallery.addEventListener('click', function() {
+                weddingGallery.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            backPhotographyGallery.addEventListener('click', function() {
+                photographyGallery.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            backFilmmakingGallery.addEventListener('click', function() {
+                filmmakingGallery.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Cerrar galerías con tecla Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    weddingGallery.classList.remove('active');
+                    photographyGallery.classList.remove('active');
+                    filmmakingGallery.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Cerrar galerías haciendo clic fuera del contenido
+            [weddingGallery, photographyGallery, filmmakingGallery].forEach(gallery => {
+                gallery.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            });
+            
+            // NAVEGACIÓN DEL CALENDARIO
+            
+            // Mes anterior
+            prevMonthBtn.addEventListener('click', function() {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                renderCalendar();
+            });
+            
+            // Mes siguiente
+            nextMonthBtn.addEventListener('click', function() {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                renderCalendar();
+            });
+            
+            // Inicializar estado activo del primer enlace
+            if (window.location.hash) {
+                const hash = window.location.hash;
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === hash) {
+                        link.classList.add('active');
+                    }
+                });
+            } else {
+                // Por defecto, activar el primer enlace
+                document.querySelector('.nav-link').classList.add('active');
+            }
+            
+            // Inicializar video del inicio con el primer video local
+            heroVideo.src = videoSources[0];
+            heroVideo.load();
+            heroVideo.play().catch(e => console.log("Autoplay bloqueado:", e));
+            
+            // Renderizar calendario inicial
+            renderCalendar();
+            
+            // Reproducir automáticamente el video de bienvenida cuando sea visible
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // El video de bienvenida es visible
+                        welcomeVideo.play().catch(e => {
+                            console.log("Autoplay de video de bienvenida bloqueado:", e);
+                        });
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            observer.observe(welcomeVideo);
+        });
+    </script>
+</body>
+</html>
